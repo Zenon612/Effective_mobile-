@@ -8,6 +8,12 @@ class UserRegister(BaseModel):
     lastname: str = Field(min_length=1, max_length=50)
     patronymic: str | None = Field(min_length=1, max_length=50)
 
+class UserUpdate(BaseModel):
+    email: EmailStr
+    firstname: str = Field(min_length=1, max_length=50)
+    lastname: str = Field(min_length=1, max_length=50)
+    patronymic: str | None = Field(max_length=50)
+
 class UserLogin(BaseModel):
     email: EmailStr
     password: str
